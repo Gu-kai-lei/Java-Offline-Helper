@@ -21,15 +21,7 @@ Java-Offline-Checker/      检查页面、本机编译启动器、示例和测�
 JavaFX-Offline-Builder/    生成器源码、离线 HTML、练习和测试
   src/                     生成逻辑和界面
   dist/                    可直接打开的离线 Builder
-  part1-prep/               笔试复习页源码和离线 HTML
-  tests/exam-variants/      实操模拟题、参考设置和验收记录
 .github/workflows/         自动回归检查
 ```
 
 浏览器里的草稿和个人信息由各页面保存在本地。Builder 会将填写的姓名、学号等信息写入生成文件的注释。分享 Java 文件、BlueJ ZIP 或打印版速查纸前，可以先检查其中填写的内容。
-
-## 学习材料与维护
-
-Builder 的课程例程改编自 EIE3320 的 JavaFX 基础与事件驱动讲义，实操模拟题参考 Assignment 2 和 Lab 3 的知识范围。通用 JavaFX API 可查 OpenJFX 文档。[模拟题及课程依据](JavaFX-Offline-Builder/tests/exam-variants/round4/README.md#课程依据) · [OpenJFX 17 API](https://openjfx.io/javadoc/17/)
-
-各工具的 README 列出了构建和测试命令。版本变化集中记录在更新日志中。[更新日志](CHANGELOG.md)
