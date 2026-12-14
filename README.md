@@ -7,6 +7,7 @@
 | [Java Offline Checker](Java-Offline-Checker/README.md) | 检查常见语法错误、预览修正草稿，或连接本机 JDK 查看编译诊断。 | [index.html](Java-Offline-Checker/index.html) |
 | [JavaFX Offline Builder](JavaFX-Offline-Builder/README.md) | 用表单或积木生成 JavaFX 代码，预览交互，导出 `.java` 或 BlueJ 项目。提供 API 速查、例程和模拟题。 | [JavaFX-Offline-Builder.html](JavaFX-Offline-Builder/dist/JavaFX-Offline-Builder.html) |
 
+另附 [Part 1 笔试复习指南](JavaFX-Offline-Builder/part1-prep/README.md)。解压后直接打开 [复习页](JavaFX-Offline-Builder/part1-prep/dist/EIE3320-Test2-Part1-Prep.html)，可以按类别自测、筛选未掌握的题目，或打印 A4 速查纸。
 
 ## 下载和使用
 
@@ -21,6 +22,7 @@ Java-Offline-Checker/      检查页面、本机编译启动器、示例和测�
 JavaFX-Offline-Builder/    生成器源码、离线 HTML、练习和测试
   src/                     生成逻辑和界面
   dist/                    可直接打开的离线 Builder
+  part1-prep/              独立复习页、题库和测试
 .github/workflows/         自动回归检查
 ```
 
