@@ -10,13 +10,24 @@ const test = (name, fn) => {
   try { fn(); console.log("ok   " + name); } catch (e) { failed++; console.log("FAIL " + name + "\n     " + e.message); }
 };
 
-test("question bank covers every category", () => {
+function loadTheory() {
   const source = html.slice(html.indexOf("<script>") + 8, html.indexOf(";(function ()"));
   const context = vm.createContext({});
   vm.runInContext(source + "\n;globalThis.T = Theory;", context);
-  const T = context.T;
+  return context.T;
+}
+
+test("question bank covers every category", () => {
+  const T = loadTheory();
   assert.ok(T.list.length >= 110, "bank has " + T.list.length);
   for (const [cat] of T.categories) assert.ok(T.list.some(q => q.cat === cat), "no questions in " + cat);
+  const categories = new Set(T.categories.map(([id]) => id));
+  assert.equal(categories.size, T.categories.length);
+  assert.equal(new Set(T.list.map(item => item.id)).size, T.list.length);
+  for (const item of T.list) {
+    assert.ok(categories.has(item.cat), "unknown category for question " + item.id);
+    assert.ok(item.q.trim() && item.a.trim(), "incomplete question " + item.id);
+  }
   assert.equal(T.cheatSheet.length, 10);
   assert.ok(T.search("consume").length >= 1);
 });
