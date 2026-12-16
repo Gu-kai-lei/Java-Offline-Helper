@@ -39,6 +39,17 @@ test("search matches words across the prompt and answer regardless of case or or
   assert.equal(T.search("consume nonexistentword").length, 0);
 });
 
+test("clearing a search preserves the category until the filter is reset", () => {
+  const T = loadTheory();
+  for (const [cat] of T.categories) {
+    const expected = T.list.filter(item => item.cat === cat);
+    assert.deepEqual(T.search("  ", cat), expected);
+  }
+  assert.ok(T.search("consume", "L8").length);
+  assert.equal(T.search("consume", "L7").length, 0);
+  assert.deepEqual(T.search(""), T.list);
+});
+
 test("page script parses and the page is self-contained", () => {
   const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
   new vm.Script(script);
