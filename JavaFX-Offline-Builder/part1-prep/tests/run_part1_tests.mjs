@@ -28,7 +28,16 @@ test("question bank covers every category", () => {
     assert.ok(categories.has(item.cat), "unknown category for question " + item.id);
     assert.ok(item.q.trim() && item.a.trim(), "incomplete question " + item.id);
   }
-  assert.equal(T.cheatSheet.length, 10);
+});
+
+test("the print sheet has ten distinct sections with usable lines", () => {
+  const sections = loadTheory().cheatSheet;
+  assert.equal(sections.length, 10);
+  assert.equal(new Set(sections.map(s => s.title.trim())).size, sections.length);
+  for (const { title, lines } of sections) {
+    assert.ok(title.trim() && lines.length, "empty section " + title);
+    assert.ok(lines.every(line => line.trim()), "blank line in " + title);
+  }
 });
 
 test("search matches words across the prompt and answer regardless of case or order", () => {
