@@ -29,7 +29,14 @@ test("question bank covers every category", () => {
     assert.ok(item.q.trim() && item.a.trim(), "incomplete question " + item.id);
   }
   assert.equal(T.cheatSheet.length, 10);
-  assert.ok(T.search("consume").length >= 1);
+});
+
+test("search matches words across the prompt and answer regardless of case or order", () => {
+  const T = loadTheory();
+  const result = T.search("  CONSUME\tclosing  ");
+  assert.ok(result.some(item => item.q.includes("closing") && item.a.includes("consume")));
+  assert.deepEqual(result, T.search("closing consume"));
+  assert.equal(T.search("consume nonexistentword").length, 0);
 });
 
 test("page script parses and the page is self-contained", () => {
