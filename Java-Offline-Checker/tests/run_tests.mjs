@@ -92,6 +92,13 @@ const valid = {
     '            System.out.println(e);',
     '        }'].join('\n')),
   commentsAndStrings: program('        // System.out.printIn("x") if x > 0 {\n        System.out.println("printIn nuul ; if x {");'),
+  escapedLiterals: program([
+    '        String url = "https://example.org/printIn";',
+    '        String quoted = "She said \\"nuul\\" /* } */";',
+    '        char quote = \'"\';',
+    '        /* if x > 0 {',
+    '           System.out.printIn(quote) */',
+    '        System.out.println(url + quoted + quote);'].join('\n')),
   fixedExample: read('examples/fixed/Main.java'),
   studentRecordFixed: read('examples/student_record/fixed/Main.java')
 };
