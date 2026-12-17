@@ -140,6 +140,14 @@ for (const [name, line, expected] of missingSemicolons) {
   });
 }
 
+test('semicolon repair skips comment markers inside strings and is stable on a second pass', () => {
+  const line = '        System.out.println("https://example.org/a;b")';
+  const comment = ' // keep this note';
+  const draft = generate(program(line + comment));
+  assert.equal(draft, program(line + ';' + comment));
+  assert.equal(generate(draft), draft);
+});
+
 test('missing semicolons in fields, constructors, switch and do-while are repaired', () => {
   const source = [
     'import java.util.Scanner',
