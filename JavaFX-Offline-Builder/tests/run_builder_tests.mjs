@@ -239,6 +239,20 @@ test("identifier allocation skips occupied suffixes and stays local to a scope",
   assert.equal(Java.names().take("label"), "label");
 });
 
+test("free text yields legal component identifiers even without an initial letter", () => {
+  const cases = [
+    ["Color: Red", "Button", "colorRedButton"],
+    ["2 players", "Label", "item2PlayersLabel"],
+    ["---", "", "item"],
+    ["class", "", "class1"],
+  ];
+  for (const [text, suffix, expected] of cases) {
+    const name = Java.camel(text, suffix);
+    assert.equal(name, expected);
+    assert.ok(Java.isIdent(name));
+  }
+});
+
 test("Java.str escapes everything outside printable ASCII", () => {
   assert.equal(Java.str('a"b\\c\n'), '"a\\"b\\\\c\\n"');
   assert.equal(Java.str("中文"), '"\\u4E2D\\u6587"');
