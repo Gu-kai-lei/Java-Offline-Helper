@@ -253,6 +253,14 @@ test("free text yields legal component identifiers even without an initial lette
   }
 });
 
+test("Java comments keep profile text on a single printable line", () => {
+  const comment = Java.comment("  Alice\r\nBob\\u000aNext\t中文  ");
+  assert.match(comment, /^[\x20-\x7e]+$/);
+  assert.doesNotMatch(comment, /\\u/i);
+  assert.ok(comment.startsWith("Alice Bob"));
+  assert.ok(comment.includes("Next"));
+});
+
 test("Java.str escapes everything outside printable ASCII", () => {
   assert.equal(Java.str('a"b\\c\n'), '"a\\"b\\\\c\\n"');
   assert.equal(Java.str("中文"), '"\\u4E2D\\u6587"');
