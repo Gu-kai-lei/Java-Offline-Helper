@@ -229,6 +229,16 @@ test("knowledge search finds Chinese questions and API names, and filters by cat
   }
 });
 
+test("identifier allocation skips occupied suffixes and stays local to a scope", () => {
+  const names = Java.names(["label", "label2"]);
+  names.reserve("label4");
+  assert.equal(names.take("label"), "label3");
+  assert.equal(names.take("label"), "label5");
+  assert.equal(names.take("class"), "class2");
+  assert.ok(names.has("class2"));
+  assert.equal(Java.names().take("label"), "label");
+});
+
 test("Java.str escapes everything outside printable ASCII", () => {
   assert.equal(Java.str('a"b\\c\n'), '"a\\"b\\\\c\\n"');
   assert.equal(Java.str("中文"), '"\\u4E2D\\u6587"');
