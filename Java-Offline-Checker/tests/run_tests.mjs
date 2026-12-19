@@ -211,6 +211,17 @@ test('declared variable named nul is not rewritten', () => {
   assert.ok(ids(source.replace('static Object nul = null;\n', '')).includes('null-typo'));
 });
 
+test('patches use original offsets even when earlier edits change text length', () => {
+  const source = '/* 示例 😀 */ int x = 1';
+  const index = source.indexOf('x');
+  const patches = [
+    { start: source.length, end: source.length, replacement: ';' },
+    { start: index, end: index + 1, replacement: 'count' }
+  ];
+  assert.equal(rules.applyPatches(source, patches), '/* 示例 😀 */ int count = 1;');
+  assert.equal(patches[0].start, source.length, 'the caller keeps its patch order');
+});
+
 test('overlapping patches are rejected', () => {
   assert.throws(() => rules.applyPatches('abcdef', [{ start: 0, end: 3, replacement: 'x' }, { start: 2, end: 4, replacement: 'y' }]));
 });
