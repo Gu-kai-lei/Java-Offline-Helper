@@ -222,6 +222,16 @@ test('patches use original offsets even when earlier edits change text length', 
   assert.equal(patches[0].start, source.length, 'the caller keeps its patch order');
 });
 
+test('patches reject invalid spans and allow insertions at either end', () => {
+  for (const [start, end] of [[-1, 0], [2, 1], [1, 4]]) {
+    assert.throws(() => rules.applyPatches('abc', [{ start, end, replacement: 'X' }]), /范围/);
+  }
+  assert.equal(rules.applyPatches('abc', [
+    { start: 0, end: 0, replacement: '(' },
+    { start: 3, end: 3, replacement: ')' }
+  ]), '(abc)');
+});
+
 test('overlapping patches are rejected', () => {
   assert.throws(() => rules.applyPatches('abcdef', [{ start: 0, end: 3, replacement: 'x' }, { start: 2, end: 4, replacement: 'y' }]));
 });
