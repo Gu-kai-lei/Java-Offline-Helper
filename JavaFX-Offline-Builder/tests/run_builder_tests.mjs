@@ -102,6 +102,19 @@ test("numeric parsing distinguishes finite decimals from Java int inputs", () =>
   }
 });
 
+test("integer bounds must leave at least one representable value", () => {
+  const { range, accepts } = core.NumericRules;
+  const bounds = { min: "2", max: "3", minOpen: "yes" };
+  const onlyThree = range(bounds, "count", true);
+  for (const n of [2, 2.5, 4]) assert.equal(accepts(n, onlyThree, true), false);
+  assert.equal(accepts(3, onlyThree, true), true);
+  const open = { ...bounds, maxOpen: "yes" };
+  assert.equal(accepts(2.5, range(open)), true);
+  for (const raw of [open, { min: "2147483647", minOpen: "yes" }, { max: "-2147483648", maxOpen: "yes" }]) {
+    assert.throws(() => range(raw, "count", true), /没有可用整数/);
+  }
+});
+
 test("knowledge search finds Chinese questions and API names, and filters by category", () => {
   const { Knowledge } = core;
   const entries = new Map(Knowledge.entries.map(item => [item.id, item]));
