@@ -88,6 +88,20 @@ test("all core modules are present", () => {
   assert.deepEqual(missing, [], "missing core files: " + missing.join(", "));
 });
 
+test("numeric parsing distinguishes finite decimals from Java int inputs", () => {
+  const { parse } = core.NumericRules;
+  assert.equal(parse(" +.5e2 "), 50);
+  assert.equal(parse("-1.25E-2"), -0.0125);
+  for (const value of ["", " ", "1e", "1e309", "0x10", "Infinity", "1,000"]) {
+    assert.ok(Number.isNaN(parse(value)), JSON.stringify(value));
+  }
+  assert.equal(parse("-2147483648", true), -2147483648);
+  assert.equal(parse("+2147483647", true), 2147483647);
+  for (const value of ["-2147483649", "2147483648", "2.0", "1e2"]) {
+    assert.ok(Number.isNaN(parse(value, true)), value);
+  }
+});
+
 test("knowledge search finds Chinese questions and API names, and filters by category", () => {
   const { Knowledge } = core;
   const entries = new Map(Knowledge.entries.map(item => [item.id, item]));
