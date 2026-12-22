@@ -344,6 +344,16 @@ async function jdkTests() {
     assert.equal((await compile([main], { headers: { Origin: 'http://example.com' } })).status, 403);
     assert.equal((await request('GET', '/api/status', undefined, { Host: 'evil.example:' + port })).status, 403);
   });
+  jdkTest('multi-file diagnostics point to the faulty helper, not the entry point', async () => {
+    const main = ['Main.java', program('        System.out.println(Item.value());')];
+    const item = ['Item.java', 'public class Item {\n    static int value() { return "wrong"; }\n}\n'];
+    const { data } = await compile([main, item]);
+    assert.equal(data.success, false);
+    const errors = data.diagnostics.filter(d => d.kind === 'ERROR');
+    assert.ok(errors.some(d => d.filename === 'Item.java' && d.line === 2), JSON.stringify(errors));
+    assert.ok(!errors.some(d => d.filename === 'Main.java'));
+  });
+
   jdkTest('compilation writes nothing to disk', () => {
     assert.equal(fs.existsSync(workDir), hadWorkDir);
     assert.deepEqual(fs.readdirSync(root).filter(f => f.endsWith('.class')), []);
