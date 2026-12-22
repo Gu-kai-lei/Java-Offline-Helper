@@ -354,6 +354,17 @@ async function jdkTests() {
     assert.ok(!errors.some(d => d.filename === 'Main.java'));
   });
 
+  jdkTest('a corrected UTF-8 source compiles without stale diagnostics', async () => {
+    const source = program('        String message = "你好，Java 😀";\n        System.out.println(message);');
+    const broken = source.replace('println(message)', 'println(missing)');
+    const first = await compile([['Main.java', broken]]);
+    assert.equal(first.data.success, false);
+    assert.ok(first.data.diagnostics.some(d => d.kind === 'ERROR' && d.line === 4));
+    const retry = await compile([['Main.java', source]]);
+    assert.equal(retry.data.success, true, JSON.stringify(retry.data.diagnostics));
+    assert.ok(!retry.data.diagnostics.some(d => d.kind === 'ERROR'));
+  });
+
   jdkTest('compilation writes nothing to disk', () => {
     assert.equal(fs.existsSync(workDir), hadWorkDir);
     assert.deepEqual(fs.readdirSync(root).filter(f => f.endsWith('.class')), []);
