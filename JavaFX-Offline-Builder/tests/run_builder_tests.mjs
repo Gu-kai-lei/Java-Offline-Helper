@@ -123,6 +123,13 @@ test("record parsing preserves embedded separators, escaped quotes and trailing 
   }
 });
 
+test("record parsing rejects broken quoting instead of shifting columns", () => {
+  const { split } = core.RecordFormat;
+  assert.throws(() => split('1,"unfinished,3', ","), /没有闭合/);
+  assert.throws(() => split('1,ab"cd,3', ","), /引号起始/);
+  assert.throws(() => split('1,"ok" extra,3', ","), /引号后/);
+});
+
 test("knowledge search finds Chinese questions and API names, and filters by category", () => {
   const { Knowledge } = core;
   const entries = new Map(Knowledge.entries.map(item => [item.id, item]));
