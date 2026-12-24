@@ -115,6 +115,14 @@ test("integer bounds must leave at least one representable value", () => {
   }
 });
 
+test("record parsing preserves embedded separators, escaped quotes and trailing empty fields", () => {
+  const { RecordFormat } = core;
+  for (const sep of [",", ";", "\t"]) {
+    const row = ["", "  Ada  ", '" a' + sep + 'b "', '"say ""hi"""', "", ""].join(sep);
+    same(RecordFormat.split(row, sep), ["", "Ada", " a" + sep + "b ", 'say "hi"', "", ""], JSON.stringify(sep));
+  }
+});
+
 test("knowledge search finds Chinese questions and API names, and filters by category", () => {
   const { Knowledge } = core;
   const entries = new Map(Knowledge.entries.map(item => [item.id, item]));
