@@ -130,6 +130,20 @@ test("record parsing rejects broken quoting instead of shifting columns", () => 
   assert.throws(() => split('1,"ok" extra,3', ","), /引号后/);
 });
 
+test("logical blocks skip the right operand when the left decides the result", () => {
+  const modifier = { kind: "modifier", key: "shift" };
+  const event = { get shiftKey() { throw new Error("unexpected modifier read"); } };
+  for (const [kind, left, op] of [["and", false, "&&"], ["or", true, "||"]]) {
+    const tree = { kind, left: { kind: String(left) }, right: modifier };
+    const expr = core.VisualExpr.compile(tree, "boolean", { kind: "key" });
+    assert.equal(expr.evaluate({}, event), left);
+    assert.ok(expr.java.includes(op), expr.java);
+    const other = { ...tree, left: { kind: String(!left) } };
+    const required = core.VisualExpr.compile(other, "boolean", { kind: "key" });
+    for (const shiftKey of [true, false]) assert.equal(required.evaluate({}, { shiftKey }), shiftKey);
+  }
+});
+
 test("knowledge search finds Chinese questions and API names, and filters by category", () => {
   const { Knowledge } = core;
   const entries = new Map(Knowledge.entries.map(item => [item.id, item]));
