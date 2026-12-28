@@ -99,6 +99,10 @@ const valid = {
     '        /* if x > 0 {',
     '           System.out.printIn(quote) */',
     '        System.out.println(url + quoted + quote);'].join('\n')),
+  first_match: read('examples/logic/first_match/Main.java'),
+  average: read('examples/logic/average/Main.java'),
+  word_counts: read('examples/logic/word_counts/Main.java'),
+  filter_copy: read('examples/logic/filter_copy/Main.java'),
   fixedExample: read('examples/fixed/Main.java'),
   studentRecordFixed: read('examples/student_record/fixed/Main.java')
 };
