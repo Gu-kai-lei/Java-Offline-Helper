@@ -15,6 +15,18 @@
 2. 用 Chrome 或 Edge 打开表格里的本地 HTML 文件。规则检查、代码生成和复习页面都可离线运行。
 3. Checker 的真实编译需要完整的 JDK 17 或更新版本。Windows 可双击 `Java-Offline-Checker/CHECK_WITH_JDK.cmd`，其他系统见 Checker 的启动说明。Builder 生成的程序可在配有 JavaFX 的 BlueJ 中编译运行。[Checker 启动说明](Java-Offline-Checker/README.md#下载与启动--download-and-run) · [Builder 使用说明](JavaFX-Offline-Builder/README.md#使用)
 
+## 本地回归测试
+
+在仓库根目录用 Node.js 18 或更高版本运行以下命令，无需安装 npm 依赖。
+
+```sh
+node test.mjs
+```
+
+脚本依次检查 Checker 的规则与示例、Builder 的生成逻辑和 Part 1 复习页，并核对两份离线 HTML 是否与源码一致。任一模块失败时，脚本会继续检查其余模块，最后列出失败的脚本并返回非零退出码。
+
+如需验证真实编译，请安装 JDK 17 或更高版本，再运行 `node Java-Offline-Checker/tests/run_tests.mjs --jdk`。Builder 的编译和界面测试还需要 JavaFX，详见 [Builder 测试说明](JavaFX-Offline-Builder/README.md)。
+
 ## 仓库结构
 
 ```text
